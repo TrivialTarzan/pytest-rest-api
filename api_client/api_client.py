@@ -2,61 +2,45 @@ import requests
 
 
 class ApiClient:
-    def __init__(self, base_url: str):
+    def __init__(self, base_url: str, timeout: float = 30):
         self.base_url = base_url
+        self.timeout = timeout
+        self.session = requests.Session()
 
-    def get(
-        self, endpoint: str, headers: dict | None = None, payload: dict | None = None
-    ):
-        url = f"{self.base_url}{endpoint}"
-        try:
-            response = requests.get(url, headers=headers, data=payload)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            print(f"GET request failed: {e}")
-            raise
+    def _request(
+        self,
+        method: str,
+        endpoint: str,
+        headers: dict | None = None,
+        payload: dict | None = None,
+    ) -> requests.Response:
+        response = self.session.request(
+            method,
+            f"{self.base_url}{endpoint}",
+            headers=headers,
+            json=payload,
+            timeout=self.timeout,
+        )
+        response.raise_for_status()
         return response
+
+    def get(self, endpoint: str, headers: dict | None = None):
+        return self._request("GET", endpoint, headers)
 
     def post(
         self, endpoint: str, headers: dict | None = None, payload: dict | None = None
     ):
-        url = f"{self.base_url}{endpoint}"
-        try:
-            response = requests.post(url, headers=headers, json=payload)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            print(f"POST request failed: {e}")
-            raise
-        return response
+        return self._request("POST", endpoint, headers, payload)
+
+    def put(
+        self, endpoint: str, headers: dict | None = None, payload: dict | None = None
+    ):
+        return self._request("PUT", endpoint, headers, payload)
 
     def patch(
         self, endpoint: str, headers: dict | None = None, payload: dict | None = None
     ):
-        url = f"{self.base_url}{endpoint}"
-        try:
-            response = requests.patch(url, headers=headers, json=payload)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            print(f"PATCH request failed: {e}")
-            raise
-        return response
-
-    def put(self, endpoint: str, data: dict | None = None):
-        url = f"{self.base_url}{endpoint}"
-        try:
-            response = requests.put(url, json=data)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            print(f"PUT request failed: {e}")
-            raise
-        return response
+        return self._request("PATCH", endpoint, headers, payload)
 
     def delete(self, endpoint: str, headers: dict | None = None):
-        url = f"{self.base_url}{endpoint}"
-        try:
-            response = requests.delete(url, headers=headers)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            print(f"DELETE request failed: {e}")
-            raise
-        return response
+        return self._request("DELETE", endpoint, headers)

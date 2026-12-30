@@ -33,9 +33,8 @@ assert response_login.status_code == 200
 
 token = response_login.json()["token"]
 
-payload_get_list = {}
 headers_get_list = {"Authorization": f"Bearer {token}"}
-response = api_client.get(endpoint_get_list, headers_get_list, payload_get_list)
+response = api_client.get(endpoint_get_list, headers_get_list)
 print("Response Status Code:", response.status_code)
 print(response.json())
 

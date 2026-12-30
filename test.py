@@ -16,27 +16,23 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 config = ConfigLoader()
 
 
-api_client = ApiClient()
-url = "https://thinking-tester-contact-list.herokuapp.com"
-endpoint_login = config.endpoint_login()
-endpoint_get_list = config.endpoint_get_contact_list()
-endpoint_delete = config.endpoint_delete_contact()
-endpoint_post = config.endpoint_add_contact()
-email = config.email()
-password = config.password()
+api_client = ApiClient(config.base_url)
+endpoint_login = config.endpoint("login_user")
+endpoint_get_list = config.endpoint("get_contact_list")
+endpoint_delete = config.endpoint("delete_contact")
+endpoint_post = config.endpoint("add_contact")
+email = config.my_user["email"]
+password = config.my_user["password"]
 
 payload_login = {"email": email, "password": password}
-headers_login = {}
 
-response_login = api_client.post(endpoint_login, headers_login, payload_login)
+response_login = api_client.post(endpoint_login, payload_login)
 print("Response Status Code:", response_login.status_code)
 assert response_login.status_code == 200
 
-token = response_login.json()["token"]
+api_client.set_token(response_login.json()["token"])
 
-payload_get_list = {}
-headers_get_list = {"Authorization": f"Bearer {token}"}
-response = api_client.get(endpoint_get_list, headers_get_list, payload_get_list)
+response = api_client.get(endpoint_get_list)
 print("Response Status Code:", response.status_code)
 print(response.json())
 
@@ -44,5 +40,5 @@ id = response.json()[0]["_id"]
 print(id)
 assert response.status_code == 200
 
-# response_delete = api_client.delete(f"{endpoint_delete}{id}", headers_get_list)
+# response_delete = api_client.delete(f"{endpoint_delete}{id}")
 # assert response_delete.status_code == 200

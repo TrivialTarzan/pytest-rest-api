@@ -1,14 +1,6 @@
-def test_delete_contact(
-    api_client,
-    endpoint_delete_contact,
-    endpoint_get_contact_list,
-    login_and_logout,
-    contact,
-):
-    headers = {"Authorization": f"Bearer {login_and_logout}"}
-
-    response = api_client.delete(f"{endpoint_delete_contact}{contact['_id']}", headers)
+def test_delete_contact(api_client, config, contact):
+    response = api_client.delete(f"{config.endpoint('delete_contact')}{contact['_id']}")
 
     assert response.status_code == 200
-    contacts = api_client.get(endpoint_get_contact_list, headers).json()
+    contacts = api_client.get(config.endpoint("get_contact_list")).json()
     assert contact["_id"] not in [item["_id"] for item in contacts]

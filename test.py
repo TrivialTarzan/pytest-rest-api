@@ -16,14 +16,13 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 config = ConfigLoader()
 
 
-api_client = ApiClient()
-url = "https://thinking-tester-contact-list.herokuapp.com"
+api_client = ApiClient(config.base_url)
 endpoint_login = config.endpoint("login_user")
 endpoint_get_list = config.endpoint("get_contact_list")
 endpoint_delete = config.endpoint("delete_contact")
 endpoint_post = config.endpoint("add_contact")
-email = config.email()
-password = config.password()
+email = config.my_user["email"]
+password = config.my_user["password"]
 
 payload_login = {"email": email, "password": password}
 headers_login = {}

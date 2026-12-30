@@ -104,5 +104,5 @@ def config():
 
 
 @pytest.fixture(scope="module")
-def api_client():
-    return ApiClient()
+def api_client(config):
+    return ApiClient(config.base_url)

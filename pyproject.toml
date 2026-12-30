@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+# lets the tests import `config` and `api_client` however pytest is started
+pythonpath = ["."]

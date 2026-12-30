@@ -1,7 +1,7 @@
 from uuid import uuid4
 
 
-def test_update_user(api_client, endpoint_update_user, login, temporary_user):
+def test_update_user(api_client, config, login, temporary_user):
     updated_user = {
         "firstName": "Bogdan",
         "lastName": "Bogdanov",
@@ -10,7 +10,7 @@ def test_update_user(api_client, endpoint_update_user, login, temporary_user):
     }
     headers = {"Authorization": f"Bearer {temporary_user['token']}"}
 
-    response = api_client.patch(endpoint_update_user, headers, updated_user)
+    response = api_client.patch(config.endpoint("update_user"), headers, updated_user)
 
     assert response.status_code == 200
     response_json = response.json()

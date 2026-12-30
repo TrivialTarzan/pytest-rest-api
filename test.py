@@ -18,10 +18,10 @@ config = ConfigLoader()
 
 api_client = ApiClient()
 url = "https://thinking-tester-contact-list.herokuapp.com"
-endpoint_login = config.endpoint_login()
-endpoint_get_list = config.endpoint_get_contact_list()
-endpoint_delete = config.endpoint_delete_contact()
-endpoint_post = config.endpoint_add_contact()
+endpoint_login = config.endpoint("login_user")
+endpoint_get_list = config.endpoint("get_contact_list")
+endpoint_delete = config.endpoint("delete_contact")
+endpoint_post = config.endpoint("add_contact")
 email = config.email()
 password = config.password()
 

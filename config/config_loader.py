@@ -43,29 +43,8 @@ class ConfigLoader:
     def token(self) -> str:
         return self.config_protected["my_user"]["token"]
 
-    def endpoint_login(self) -> str:
-        return self.config["ContactList"]["endpoints"]["login_user"]
-
-    def endpoint_logout(self) -> str:
-        return self.config["ContactList"]["endpoints"]["logout_user"]
-
-    def endpoint_delete_contact(self) -> str:
-        return self.config["ContactList"]["endpoints"]["delete_contact"]
-
-    def endpoint_add_contact(self) -> str:
-        return self.config["ContactList"]["endpoints"]["add_contact"]
-
-    def endpoint_add_user(self) -> str:
-        return self.config["ContactList"]["endpoints"]["add_user"]
-
-    def endpoint_delete_user(self) -> str:
-        return self.config["ContactList"]["endpoints"]["delete_user"]
-
-    def endpoint_update_user(self) -> str:
-        return self.config["ContactList"]["endpoints"]["update_user"]
-
-    def endpoint_get_contact_list(self) -> str:
-        return self.config["ContactList"]["endpoints"]["get_contact_list"]
+    def endpoint(self, name: str) -> str:
+        return self.config["ContactList"]["endpoints"][name]
 
     def contact(self, name: str) -> dict:
         return self.config["ContactList"][name]

@@ -1,7 +1,8 @@
-import sys
 import os
-from config.config_loader import ConfigLoader
+import sys
+
 from api_client.api_client import ApiClient
+from config.config_loader import ConfigLoader
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 

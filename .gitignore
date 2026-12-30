@@ -8,3 +8,6 @@ protected.yaml
 
 venv
 desktop.ini
+
+*.log
+junit

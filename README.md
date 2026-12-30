@@ -15,10 +15,11 @@ For the first time I have implemented GitHub Actions into my project to automate
 - **Contact List Web App** https://thinking-tester-contact-list.herokuapp.com/ with the API docs here -> https://documenter.getpostman.com/view/4012288/TzK2bEa8
 
 ### Config files
-I have two YAML files that store important data for testing. One of them, protected.yaml, is excluded from the repository because it contains sensitive info.
+`config/config.yaml` stores the endpoints and test data.
 
-If you want the tests to pass, you must first create a protected.yaml file in the config folder.
-Here’s what you need to include:
+The Contact List tests need no account of your own: they register temporary users and delete them afterwards.
+
+Only the scratch script `test.py` uses a real account. To run it, create `config/protected.yaml`. It is excluded from the repository because it contains sensitive info:
 
 ```yaml
 my_user:
@@ -45,6 +46,11 @@ venv\Scripts\activate
 ##### And install dependencies 
 ```sh
 pip install -r requirements.txt
+```
+
+##### Run the tests
+```sh
+pytest -v
 ```
 
 
@@ -92,7 +98,7 @@ docker run --rm pytest-rest-api
 This will:
 
 - Start a container based on the image.
-- Run all the Pytest tests inside the container.
+- Run the Contact List tests inside the container (Mocky.io is excluded from the image).
 - Print the test results to the terminal.
 - Automatically remove the container after it finishes.
 

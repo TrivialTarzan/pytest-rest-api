@@ -1,4 +1,5 @@
 import requests
+
 from config.config_loader import ConfigLoader
 
 
@@ -12,7 +13,7 @@ class ApiClient:
         self.client = client
         self.BASE_URL = self.config[self.client]['base_url']
         
-    def get(self, endpoint: str, headers = {}, payload = {}):
+    def get(self, endpoint: str, headers: dict | None = None, payload: dict | None = None):
         url = f"{self.BASE_URL}{endpoint}"
         try:
             response = requests.get(url, headers=headers, data=payload)
@@ -22,7 +23,7 @@ class ApiClient:
             raise
         return response
 
-    def post(self, endpoint: str, headers = {}, payload = {}):
+    def post(self, endpoint: str, headers: dict | None = None, payload: dict | None = None):
         url = f"{self.BASE_URL}{endpoint}"
         try:
             response = requests.post(url, headers=headers, json=payload)
@@ -32,15 +33,17 @@ class ApiClient:
             raise
         return response
     
-    def patch(self, endpoint: str, headers = {}, payload = {}):
+    def patch(self, endpoint: str, headers: dict | None = None, payload: dict | None = None):
         url = f"{self.BASE_URL}{endpoint}"
         try:
             response = requests.patch(url, headers=headers, json=payload)
             response.raise_for_status()
         except requests.RequestException as e:
-            print(f"PATCH request failed: {e}")    
+            print(f"PATCH request failed: {e}")
+            raise
+        return response
 
-    def put(self, endpoint: str, data: dict = None):
+    def put(self, endpoint: str, data: dict | None = None):
         url = f"{self.BASE_URL}{endpoint}"
         try:
             response = requests.put(url, json=data)
@@ -50,7 +53,7 @@ class ApiClient:
             raise
         return response
 
-    def delete(self, endpoint: str, headers = {}):
+    def delete(self, endpoint: str, headers: dict | None = None):
         url = f"{self.BASE_URL}{endpoint}"
         try:
             response = requests.delete(url, headers=headers)

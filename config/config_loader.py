@@ -1,22 +1,28 @@
-import yaml
 import os
+from functools import cached_property
+
+import yaml
 
 
 class ConfigLoader:
     def __init__(self):
         self.config = self.load()
-        self.config_protected = self.load_protected()
-        
+
+    @cached_property
+    def config_protected(self):
+        # read on first use: the tests do not need protected.yaml
+        return self.load_protected()
+
     @classmethod
     def load(cls):
         config_path = os.path.join(os.path.dirname(__file__), "config.yaml")
-        with open(config_path, "r") as file:
+        with open(config_path, "r", encoding="utf-8") as file:
             return yaml.safe_load(file)    
     
     @classmethod
     def load_protected(cls):
         config_path = os.path.join(os.path.dirname(__file__), "protected.yaml")
-        with open(config_path, "r") as file:
+        with open(config_path, "r", encoding="utf-8") as file:
             return yaml.safe_load(file) 
     
     def email(self) -> str:
@@ -52,6 +58,9 @@ class ConfigLoader:
     def endpoint_add_user(self) -> str:
         return self.config['ContactList']['endpoints']['add_user']
     
+    def endpoint_delete_user(self) -> str:
+        return self.config['ContactList']['endpoints']['delete_user']
+
     def endpoint_update_user(self) -> str:
         return self.config['ContactList']['endpoints']['update_user']
     

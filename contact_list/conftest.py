@@ -86,15 +86,8 @@ def login_and_logout(
 
 
 @pytest.fixture
-def contact_payload(contact_details_1):
-    details = dict(contact_details_1)
-    return {
-        "firstName": details.pop("first_name"),
-        "lastName": details.pop("last_name"),
-        "stateProvince": details.pop("state"),
-        "postalCode": details.pop("postal_code"),
-        **details,
-    }
+def contact_payload(config):
+    return config.contact("contact1")
 
 
 @pytest.fixture
@@ -142,37 +135,3 @@ def endpoint_delete_contact(config):
 @pytest.fixture(scope="module")
 def endpoint_update_user(config):
     return config.endpoint_update_user()
-
-
-@pytest.fixture(scope="module")
-def contact_details_1(config):
-    return {
-        "first_name": config.contact1_first_name(),
-        "last_name": config.contact1_last_name(),
-        "birthdate": config.contact1_birthdate(),
-        "email": config.contact1_email(),
-        "phone": config.contact1_phone(),
-        "street1": config.contact1_street1(),
-        "street2": config.contact1_street2(),
-        "city": config.contact1_city(),
-        "state": config.contact1_state(),
-        "postal_code": config.contact1_postal_code(),
-        "country": config.contact1_country(),
-    }
-
-
-@pytest.fixture(scope="module")
-def contact_details_2(config):
-    return {
-        "first_name": config.contact2_first_name(),
-        "last_name": config.contact2_last_name(),
-        "birthdate": config.contact2_birthdate(),
-        "email": config.contact2_email(),
-        "phone": config.contact2_phone(),
-        "street1": config.contact2_street1(),
-        "street2": config.contact2_street2(),
-        "city": config.contact2_city(),
-        "state": config.contact2_state(),
-        "postal_code": config.contact2_postal_code(),
-        "country": config.contact2_country(),
-    }

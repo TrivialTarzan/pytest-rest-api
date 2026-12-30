@@ -1,44 +1,24 @@
 """
-This file serves as a testing ground for experimenting with different functions and classes
-before integrating them into the actual test files
+This file serves as a testing ground for experimenting with different functions and
+classes before integrating them into the actual test files
 """
-
-import os
-import sys
 
 from api_client.api_client import ApiClient
 from config.config_loader import ConfigLoader
 
-# import requests
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
 config = ConfigLoader()
-
-
 api_client = ApiClient(config.base_url)
-endpoint_login = config.endpoint("login_user")
-endpoint_get_list = config.endpoint("get_contact_list")
-endpoint_delete = config.endpoint("delete_contact")
-endpoint_post = config.endpoint("add_contact")
-email = config.my_user["email"]
-password = config.my_user["password"]
 
-payload_login = {"email": email, "password": password}
-
-response_login = api_client.post(endpoint_login, payload_login)
-print("Response Status Code:", response_login.status_code)
-assert response_login.status_code == 200
-
-api_client.set_token(response_login.json()["token"])
-
-response = api_client.get(endpoint_get_list)
-print("Response Status Code:", response.status_code)
-print(response.json())
-
-id = response.json()[0]["_id"]
-print(id)
+credentials = {
+    "email": config.my_user["email"],
+    "password": config.my_user["password"],
+}
+response = api_client.post(config.endpoint("login_user"), credentials)
+print("Login status code:", response.status_code)
 assert response.status_code == 200
+api_client.set_token(response.json()["token"])
 
-# response_delete = api_client.delete(f"{endpoint_delete}{id}")
-# assert response_delete.status_code == 200
+response = api_client.get(config.endpoint("get_contact_list"))
+print("Contact list status code:", response.status_code)
+assert response.status_code == 200
+print(response.json())

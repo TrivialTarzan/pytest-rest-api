@@ -1,20 +1,48 @@
-@Host = { "{Host}": "https://thinking-tester-contact-list.herokuapp.com" }
+# Manual requests to the Contact List API.
+# Register or log in, then paste the returned token below. Do not commit it.
 
+@host = https://thinking-tester-contact-list.herokuapp.com
+@token = paste-token-here
+@contactId = paste-contact-id-here
 
-GET {{Host}}/api/status
-
-###
-
-@id=0
-GET {{Host}}/api/payment/{{id}}
-
-###
-
-POST {{{{Host}}}}/api/payment
+### Register
+POST {{host}}/users
 Content-Type: application/json
 
 {
-  "RequestBy": ""
+  "firstName": "Test",
+  "lastName": "User",
+  "email": "change-me@example.com",
+  "password": "change-me"
 }
 
-###
+### Log in
+POST {{host}}/users/login
+Content-Type: application/json
+
+{
+  "email": "change-me@example.com",
+  "password": "change-me"
+}
+
+### List contacts
+GET {{host}}/contacts
+Authorization: Bearer {{token}}
+
+### Add a contact
+POST {{host}}/contacts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+### Delete a contact
+DELETE {{host}}/contacts/{{contactId}}
+Authorization: Bearer {{token}}
+
+### Delete the account
+DELETE {{host}}/users/me
+Authorization: Bearer {{token}}

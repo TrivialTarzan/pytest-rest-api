@@ -13,11 +13,9 @@ class ApiClient:
     def _request(
         self, method: str, endpoint: str, payload: dict | None = None
     ) -> requests.Response:
-        response = self.session.request(
+        return self.session.request(
             method, f"{self.base_url}{endpoint}", json=payload, timeout=self.timeout
         )
-        response.raise_for_status()
-        return response
 
     def get(self, endpoint: str):
         return self._request("GET", endpoint)

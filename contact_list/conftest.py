@@ -32,12 +32,13 @@ def registered_user(config):
     }
     client = ApiClient(config.base_url)
     response = client.post(config.endpoint("add_user"), user)
+    response.raise_for_status()
     client.set_token(response.json()["token"])
     logger.info("Created temporary user: %s", user["email"])
     try:
         yield client, user
     finally:
-        client.delete(config.endpoint("delete_user"))
+        client.delete(config.endpoint("delete_user")).raise_for_status()
         logger.info("Deleted temporary user: %s", user["email"])
 
 
@@ -72,8 +73,13 @@ def api_client(config, login):
 
         yield client
 
-        for item in client.get(config.endpoint("get_contact_list")).json():
-            client.delete(f"{config.endpoint('delete_contact')}{item['_id']}")
+        response = client.get(config.endpoint("get_contact_list"))
+        response.raise_for_status()
+        for item in response.json():
+            response = client.delete(
+                f"{config.endpoint('delete_contact')}{item['_id']}"
+            )
+            response.raise_for_status()
 
         response = client.post(config.endpoint("logout_user"))
         assert response.status_code == 200
@@ -89,4 +95,6 @@ def contact_payload(config):
 @pytest.fixture
 def contact(api_client, config, contact_payload):
     """A new contact; api_client removes it with the account."""
-    return api_client.post(config.endpoint("add_contact"), contact_payload).json()
+    response = api_client.post(config.endpoint("add_contact"), contact_payload)
+    response.raise_for_status()
+    return response.json()

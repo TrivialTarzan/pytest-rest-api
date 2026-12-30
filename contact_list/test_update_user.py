@@ -1,9 +1,7 @@
 from uuid import uuid4
 
 
-def test_update_user(
-    api_client, endpoint_update_user, login, temporary_user
-):
+def test_update_user(api_client, endpoint_update_user, login, temporary_user):
     updated_user = {
         "firstName": "Bogdan",
         "lastName": "Bogdanov",

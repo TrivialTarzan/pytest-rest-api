@@ -1,4 +1,6 @@
-def test_add_contact(api_client, endpoint_add_contact, contact_payload, login_and_logout):
+def test_add_contact(
+    api_client, endpoint_add_contact, contact_payload, login_and_logout
+):
     headers = {"Authorization": f"Bearer {login_and_logout}"}
 
     response = api_client.post(endpoint_add_contact, headers, contact_payload)

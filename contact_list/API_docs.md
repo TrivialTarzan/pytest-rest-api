@@ -69,9 +69,7 @@ payload = """
     "country": "USA"
 }
 """
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("POST", url, headers=headers, data=payload)
 
@@ -125,9 +123,7 @@ import requests
 url = "https://thinking-tester-contact-list.herokuapp.com/contacts"
 
 payload = {}
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("GET", url, headers=headers, data=payload)
 
@@ -198,9 +194,7 @@ import requests
 url = "https://thinking-tester-contact-list.herokuapp.com/contacts/"
 
 payload = {}
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("DELETE", url, headers=headers, data=payload)
 
@@ -239,9 +233,7 @@ payload = """
     "password": "myPassword"
 }
 """
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("POST", url, headers=headers, data=payload)
 
@@ -276,9 +268,7 @@ import requests
 url = "https://thinking-tester-contact-list.herokuapp.com/users/me"
 
 payload = {}
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("GET", url, headers=headers, data=payload)
 
@@ -327,9 +317,7 @@ payload = """
     "password": "myNewPassword"
 }
 """
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("PATCH", url, headers=headers, data=payload)
 
@@ -359,9 +347,7 @@ import requests
 url = "https://thinking-tester-contact-list.herokuapp.com/users/logout"
 
 payload = {}
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("POST", url, headers=headers, data=payload)
 
@@ -431,9 +417,7 @@ import requests
 url = "https://thinking-tester-contact-list.herokuapp.com/users/me"
 
 payload = {}
-headers = {
-  'Authorization': 'Bearer {{token}}'
-}
+headers = {"Authorization": "Bearer {{token}}"}
 
 response = requests.request("DELETE", url, headers=headers, data=payload)
 

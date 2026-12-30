@@ -169,6 +169,30 @@ def test_add_contact_with_invalid_field(
     assert_rejected_field(response, field)
 
 
+def test_put_contact_without_required_field(
+    api_client, config, contact, contact_payload
+):
+    url = f"{config.endpoint('update_contact')}{contact['_id']}"
+
+    response = api_client.put(url, without(contact_payload, "lastName"))
+
+    assert_rejected_field(response, "lastName")
+    assert api_client.get(url).json() == contact
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [("firstName", ""), ("email", "not-an-email"), ("birthdate", "1985-13-45")],
+)
+def test_patch_contact_with_invalid_field(api_client, config, contact, field, value):
+    url = f"{config.endpoint('update_contact')}{contact['_id']}"
+
+    response = api_client.patch(url, {field: value})
+
+    assert_rejected_field(response, field)
+    assert api_client.get(url).json() == contact
+
+
 @pytest.mark.parametrize(
     "contact_id, status_code",
     [(UNKNOWN_CONTACT_ID, 404), ("not-an-id", 400)],

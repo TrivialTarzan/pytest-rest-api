@@ -65,7 +65,7 @@ ContactList:
     lastName: "Rodriguez"
     birthdate: "1978-09-25"
     email: "carlos.rodriguez@real.com"
-    phone: "+34911222333"
+    phone: "+34612345678"
     street1: "Calle Mayor 10"
     street2: "Piso 3B"
     city: "Madrid"

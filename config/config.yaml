@@ -1,6 +1,5 @@
 ContactList:
   base_url: "https://thinking-tester-contact-list.herokuapp.com"
-  token: "Bearer {{token}}"
   endpoints:
     add_contact: "/contacts"
     add_user: "/users"
@@ -77,7 +76,6 @@ ContactList:
 
 Mocky:
   base_url: "https://run.mocky.io/v3/"
-  token: None
   endpoints:
     get: "af807fa9-43a6-419f-a51e-962fe409a7b8"
     post: "fdb59946-d736-422d-9afd-a914f7fd42d8"

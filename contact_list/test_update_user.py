@@ -1,16 +1,15 @@
 from uuid import uuid4
 
 
-def test_update_user(api_client, config, login, temporary_user):
+def test_update_user(temporary_client, config, login):
     updated_user = {
         "firstName": "Bogdan",
         "lastName": "Bogdanov",
         "email": f"updated-{uuid4().hex}@example.com",
         "password": uuid4().hex,
     }
-    headers = {"Authorization": f"Bearer {temporary_user['token']}"}
 
-    response = api_client.patch(config.endpoint("update_user"), headers, updated_user)
+    response = temporary_client.patch(config.endpoint("update_user"), updated_user)
 
     assert response.status_code == 200
     response_json = response.json()
@@ -19,4 +18,4 @@ def test_update_user(api_client, config, login, temporary_user):
     assert response_json["email"] == updated_user["email"]
 
     # the API does not return the password, so check it by logging in with it
-    temporary_user["token"] = login(updated_user)
+    login(temporary_client, updated_user)

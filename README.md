@@ -11,7 +11,7 @@ For the first time I have implemented GitHub Actions into my project to automate
 - **Ruff** is installed during GitHub Actions workflow and used to check the code quality and static analysis
 
 ### Websites used (so far)
-- **Mocky** https://designer.mocky.io/
+- **Books API** - a small fake server in `books_api`, run locally by the tests. It replaced Mocky (https://designer.mocky.io/), whose certificate is no longer valid
 - **Contact List Web App** https://thinking-tester-contact-list.herokuapp.com/ with the API docs here -> https://documenter.getpostman.com/view/4012288/TzK2bEa8
 
 ### Config files
@@ -94,7 +94,7 @@ docker run --rm pytest-rest-api
 This will:
 
 - Start a container based on the image.
-- Run the Contact List tests inside the container (Mocky.io is excluded from the image).
+- Run all the Pytest tests inside the container.
 - Print the test results to the terminal.
 - Automatically remove the container after it finishes.
 

@@ -6,7 +6,6 @@
 **/*.log
 **/protected.yaml
 **/.env
-Mocky.io
 .Python
 env
 venv

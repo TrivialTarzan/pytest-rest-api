@@ -1,24 +1,11 @@
-# Mocky API Documentation
+# Books API Documentation
 
-## Mocky: [https://designer.mocky.io/](https://designer.mocky.io/)
+A fake API implemented in [`fake_server.py`](fake_server.py). pytest starts it on a free
+local port for each test, with the two books shown below. Books are kept in memory.
 
 ---
 
-## GET Method
-### URL: [https://run.mocky.io/v3/af807fa9-43a6-419f-a51e-962fe409a7b8](https://run.mocky.io/v3/af807fa9-43a6-419f-a51e-962fe409a7b8)
-
-### HTTP Headers:
-```json
-{
-  "Host": "api.booknest.com",
-  "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
-  "Content-Type": "application/json",
-  "Accept": "application/json",
-  "User-Agent": "PostmanRuntime/7.29.0",
-  "Cache-Control": "no-cache",
-  "Connection": "keep-alive"
-}
-```
+## GET /books
 
 ### JSON Response Body:
 ```json
@@ -52,8 +39,7 @@
 
 ---
 
-## POST Method (Create a New Book)
-### URL: [https://run.mocky.io/v3/fdb59946-d736-422d-9afd-a914f7fd42d8](https://run.mocky.io/v3/fdb59946-d736-422d-9afd-a914f7fd42d8)
+## POST /books (Create a New Book)
 
 ### Request Body:
 ```json
@@ -85,8 +71,7 @@
 
 ---
 
-## PUT Method (Update a Book)
-### URL: [https://run.mocky.io/v3/15d96d11-5e31-4e87-a1cc-64f6771f6960](https://run.mocky.io/v3/15d96d11-5e31-4e87-a1cc-64f6771f6960)
+## PUT /books/{id} (Update a Book)
 
 ### Request Body:
 ```json
@@ -115,7 +100,7 @@
 
 ---
 
-## DELETE Method (Delete a Book)
+## DELETE /books/{id} (Delete a Book)
 
 ### Response Body:
 ```json
@@ -124,4 +109,19 @@
   "message": "Book deleted successfully"
 }
 ```
-`
+
+---
+
+## Errors
+
+| Status | When |
+|---|---|
+| 400 | a required field is missing in POST, or the body is not a JSON object |
+| 404 | there is no such book or path |
+
+```json
+{
+  "status": "error",
+  "message": "Book not found"
+}
+```

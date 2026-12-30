@@ -43,9 +43,8 @@ jobs:
       run: ruff format --diff --target-version=py312
 
     # Run tests and generate the JUnit report
-    # Mocky.io is left out: run.mocky.io serves an invalid TLS certificate
     - name: Test with pytest
-      run: pytest contact_list -v --junitxml=junit/test-results.xml
+      run: pytest -v --junitxml=junit/test-results.xml
 
     # Upload pytest test results as an artifact, even if tests fail
     - name: Upload pytest test results
